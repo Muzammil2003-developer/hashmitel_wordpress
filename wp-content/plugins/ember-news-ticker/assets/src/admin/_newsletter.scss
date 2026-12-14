@@ -1,0 +1,30 @@
+.tickerpress-newsletter-connections {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+	gap: var(--tickerpress-spacing-4);
+}
+
+.tickerpress-newsletter-service {
+	display: grid;
+	align-content: start;
+	gap: var(--tickerpress-spacing-4);
+	min-width: 0;
+
+	h3,
+	p {
+		margin: 0;
+	}
+}
+
+.tickerpress-newsletter-service--panel {
+	padding: var(--tickerpress-spacing-4);
+	border: 1px solid var(--tickerpress-border-muted);
+	border-radius: var(--tickerpress-radius-medium);
+	background: var(--tickerpress-background-subtle);
+}
+
+.tickerpress-newsletter-service__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tickerpress-spacing-2);
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "promo-spotlight",
+  "name": "Promo spotlight",
+  "description": "Feature an offer with a Promo component.",
+  "content": [
+    {
+      "type": "promo",
+      "enabled": true,
+      "heading": "Your next offer",
+      "text": "Add an image and describe what makes this offer special.",
+      "imageAlt": ""
+    }
+  ],
+  "settings": {
+    "content": {
+      "showLabel": true,
+      "label": "Featured",
+      "labelIcon": "none",
+      "labelShape": "slant-up",
+      "newTab": false,
+      "liveRefresh": false,
+      "refreshInterval": 300,
+      "separator": "dot"
+    },
+    "design": {
+      "backgroundColor": "#172554",
+      "textColor": "#ffffff",
+      "linkColor": "#ffffff",
+      "linkHoverColor": "#fde68a",
+      "separatorColor": "#fde68a",
+      "labelBackgroundColor": "#f59e0b",
+      "labelTextColor": "#172554",
+      "navigationEnabled": false,
+      "navigationStyle": "normal",
+      "navigationBackgroundColor": "#ffffff",
+      "navigationColor": "#172554",
+      "fontSize": "medium",
+      "labelFontSize": "medium",
+      "headingFontSize": "large",
+      "minHeight": 72,
+      "borderRadius": 8,
+      "itemGap": "large"
+    },
+    "animation": {
+      "animation": "continuous",
+      "direction": "left",
+      "scrollSpeed": 40,
+      "timePerItem": 5,
+      "transitionDuration": 500,
+      "pauseOnHover": true
+    }
+  }
+}

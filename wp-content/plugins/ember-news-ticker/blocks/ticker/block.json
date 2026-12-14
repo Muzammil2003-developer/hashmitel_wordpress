@@ -1,0 +1,17 @@
+{
+	"apiVersion": 3,
+	"name": "tickerpress/ticker",
+	"version": "1.0.0",
+	"title": "Ember News Ticker",
+	"category": "widgets",
+	"icon": "megaphone",
+	"description": "Display a saved Ember News Ticker ticker.",
+	"textdomain": "ember-news-ticker",
+	"attributes": {
+		"tickerId": { "type": "integer", "default": 0 }
+	},
+	"supports": {
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "tickerpress-block-editor"
+}

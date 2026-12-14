@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "page-highlights",
+  "name": "Page highlights",
+  "description": "Showcase pages with WordPress content.",
+  "content": [
+    {
+      "type": "query",
+      "enabled": true,
+      "text": "Highlights from your pages.",
+      "mode": "automatic",
+      "count": 4,
+      "order": "newest",
+      "offset": 0,
+      "postType": "page",
+      "image": false,
+      "date": false,
+      "category": false
+    }
+  ],
+  "settings": {
+    "content": {
+      "showLabel": true,
+      "label": "Explore",
+      "labelIcon": "none",
+      "labelShape": "arrow",
+      "newTab": false,
+      "liveRefresh": false,
+      "refreshInterval": 300,
+      "separator": "dot"
+    },
+    "design": {
+      "backgroundColor": "#064e3b",
+      "textColor": "#ecfdf5",
+      "linkColor": "#ecfdf5",
+      "linkHoverColor": "#a7f3d0",
+      "separatorColor": "#6ee7b7",
+      "labelBackgroundColor": "#10b981",
+      "labelTextColor": "#052e16",
+      "navigationEnabled": true,
+      "navigationStyle": "normal",
+      "navigationBackgroundColor": "#ecfdf5",
+      "navigationColor": "#064e3b",
+      "fontSize": "medium",
+      "labelFontSize": "medium",
+      "headingFontSize": "large",
+      "minHeight": 52,
+      "borderRadius": 8,
+      "itemGap": "large"
+    },
+    "animation": {
+      "animation": "slide",
+      "direction": "left",
+      "scrollSpeed": 60,
+      "timePerItem": 5,
+      "transitionDuration": 500,
+      "pauseOnHover": true
+    }
+  }
+}

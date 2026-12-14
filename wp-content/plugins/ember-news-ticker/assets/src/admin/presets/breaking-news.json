@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "breaking-news",
+  "name": "Breaking news",
+  "description": "A bold, high-contrast ticker for urgent updates.",
+  "content": [
+    {
+      "type": "wordpress-posts",
+      "enabled": true,
+      "text": "Breaking news from your site.",
+      "mode": "automatic",
+      "count": 6,
+      "order": "newest",
+      "offset": 0,
+      "postType": "post",
+      "image": false,
+      "date": true,
+      "category": true
+    }
+  ],
+  "settings": {
+    "content": {
+      "showLabel": true,
+      "label": "Breaking",
+      "labelIcon": "none",
+      "labelShape": "slant-down",
+      "newTab": false,
+      "liveRefresh": false,
+      "refreshInterval": 300,
+      "separator": "line"
+    },
+    "design": {
+      "backgroundColor": "#18181b",
+      "textColor": "#fff7ed",
+      "linkColor": "#fff7ed",
+      "linkHoverColor": "#fbbf24",
+      "separatorColor": "#fbbf24",
+      "labelBackgroundColor": "#dc2626",
+      "labelTextColor": "#ffffff",
+      "navigationEnabled": true,
+      "navigationStyle": "square",
+      "navigationBackgroundColor": "#fbbf24",
+      "navigationColor": "#18181b",
+      "fontSize": "medium",
+      "labelFontSize": "medium",
+      "headingFontSize": "large",
+      "minHeight": 56,
+      "borderRadius": 4,
+      "itemGap": "large"
+    },
+    "animation": {
+      "animation": "slide",
+      "direction": "left",
+      "scrollSpeed": 70,
+      "timePerItem": 4,
+      "transitionDuration": 400,
+      "pauseOnHover": true
+    }
+  }
+}

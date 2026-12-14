@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "site-announcements",
+  "name": "Site announcements",
+  "description": "A calm bar for updates you write yourself.",
+  "content": [
+    {
+      "type": "simple",
+      "enabled": true,
+      "text": "A new announcement goes here.",
+      "linkMode": "none",
+      "linkLabel": ""
+    },
+    {
+      "type": "simple",
+      "enabled": true,
+      "text": "Add another update for your visitors.",
+      "linkMode": "none",
+      "linkLabel": ""
+    }
+  ],
+  "settings": {
+    "content": {
+      "showLabel": true,
+      "label": "Notice",
+      "labelIcon": "none",
+      "labelShape": "pill",
+      "newTab": false,
+      "liveRefresh": false,
+      "refreshInterval": 300,
+      "separator": "dot"
+    },
+    "design": {
+      "backgroundColor": "#f5f3ff",
+      "textColor": "#312e81",
+      "linkColor": "#4338ca",
+      "linkHoverColor": "#312e81",
+      "separatorColor": "#a5b4fc",
+      "labelBackgroundColor": "#4338ca",
+      "labelTextColor": "#ffffff",
+      "navigationEnabled": true,
+      "navigationStyle": "normal",
+      "navigationBackgroundColor": "#ffffff",
+      "navigationColor": "#4338ca",
+      "fontSize": "small",
+      "labelFontSize": "small",
+      "headingFontSize": "large",
+      "minHeight": 48,
+      "borderRadius": 12,
+      "itemGap": "medium"
+    },
+    "animation": {
+      "animation": "fade",
+      "direction": "left",
+      "scrollSpeed": 60,
+      "timePerItem": 6,
+      "transitionDuration": 500,
+      "pauseOnHover": true
+    }
+  }
+}

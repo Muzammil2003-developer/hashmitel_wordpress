@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "latest-posts",
+  "name": "Latest posts",
+  "description": "Display your five newest posts.",
+  "content": [
+    {
+      "type": "wordpress-posts",
+      "enabled": true,
+      "text": "Latest posts from your site.",
+      "mode": "automatic",
+      "count": 5,
+      "order": "newest",
+      "offset": 0,
+      "postType": "post",
+      "image": false,
+      "date": false,
+      "category": false
+    }
+  ],
+  "settings": {
+    "content": {
+      "showLabel": true,
+      "label": "Latest",
+      "labelIcon": "none",
+      "labelShape": "none",
+      "newTab": false,
+      "liveRefresh": false,
+      "refreshInterval": 300,
+      "separator": "dot"
+    },
+    "design": {
+      "backgroundColor": "#0c1a46",
+      "textColor": "#ffffff",
+      "linkColor": "#ffffff",
+      "linkHoverColor": "#72aee6",
+      "separatorColor": "#ffffff",
+      "labelBackgroundColor": "#245bff",
+      "labelTextColor": "#ffffff",
+      "navigationEnabled": true,
+      "navigationStyle": "normal",
+      "navigationBackgroundColor": "#ffffff",
+      "navigationColor": "#245bff",
+      "fontSize": "small",
+      "labelFontSize": "medium",
+      "headingFontSize": "large",
+      "minHeight": 48,
+      "borderRadius": 0,
+      "itemGap": "large"
+    },
+    "animation": {
+      "animation": "continuous",
+      "direction": "left",
+      "scrollSpeed": 60,
+      "timePerItem": 5,
+      "transitionDuration": 500,
+      "pauseOnHover": true
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "shop-deals",
+  "name": "Shop deals",
+  "description": "A playful store bar for shipping, arrivals, and sale announcements.",
+  "requiredFeatures": ["presets"],
+  "content": [
+    {
+      "type": "simple",
+      "enabled": true,
+      "text": "🚚 Free shipping on orders over $50",
+      "linkMode": "none",
+      "linkLabel": ""
+    },
+    {
+      "type": "simple",
+      "enabled": true,
+      "text": "🎁 New arrivals land every Friday",
+      "linkMode": "none",
+      "linkLabel": ""
+    },
+    {
+      "type": "simple",
+      "enabled": true,
+      "text": "⚡ Flash sale ends tonight",
+      "linkMode": "none",
+      "linkLabel": ""
+    },
+    {
+      "type": "simple",
+      "enabled": true,
+      "text": "🔄 Easy 30-day returns",
+      "linkMode": "none",
+      "linkLabel": ""
+    }
+  ],
+  "settings": {
+    "content": {
+      "showLabel": true,
+      "label": "🛍️ Shop",
+      "labelIcon": "none",
+      "labelShape": "pill",
+      "newTab": false,
+      "liveRefresh": false,
+      "refreshInterval": 300,
+      "separator": "dot"
+    },
+    "design": {
+      "backgroundColor": "#fff7ed",
+      "textColor": "#431407",
+      "linkColor": "#c2410c",
+      "linkHoverColor": "#9a3412",
+      "separatorColor": "#fdba74",
+      "labelBackgroundColor": "#ea580c",
+      "labelTextColor": "#ffffff",
+      "navigationEnabled": false,
+      "navigationStyle": "normal",
+      "navigationBackgroundColor": "#ffffff",
+      "navigationColor": "#ea580c",
+      "fontSize": "small",
+      "labelFontSize": "small",
+      "headingFontSize": "large",
+      "minHeight": 52,
+      "borderRadius": 16,
+      "itemGap": "large"
+    },
+    "animation": {
+      "animation": "continuous",
+      "direction": "left",
+      "scrollSpeed": 55,
+      "timePerItem": 5,
+      "transitionDuration": 500,
+      "pauseOnHover": true
+    }
+  }
+}

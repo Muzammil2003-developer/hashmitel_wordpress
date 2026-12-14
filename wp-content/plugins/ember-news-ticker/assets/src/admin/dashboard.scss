@@ -1,0 +1,463 @@
+@use "tokens";
+@use "help-tooltip";
+@use "newsletter";
+
+#tickerpress-dashboard-root {
+	margin-top: 45px;
+}
+
+.tickerpress-review-notice__actions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--tickerpress-spacing-3);
+}
+
+.tickerpress-dashboard {
+	display: grid;
+	box-sizing: border-box;
+	gap: var(--tickerpress-spacing-4);
+	margin-top: var(--tickerpress-spacing-6);
+	max-width: 1200px;
+}
+
+.tickerpress-dashboard__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: var(--tickerpress-spacing-4);
+
+	h1 {
+		margin: 0;
+	}
+}
+
+.tickerpress-dashboard__header-actions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--tickerpress-spacing-2);
+}
+
+.tickerpress-dashboard__body {
+	display: grid;
+	grid-template-areas:
+		"tabs status"
+		"content content";
+	grid-template-columns: minmax(0, 1fr) auto;
+	padding: 0 var(--tickerpress-spacing-6) var(--tickerpress-spacing-6);
+	border-radius: var(--tickerpress-radius-large);
+	background: var(--tickerpress-background-white);
+}
+
+.tickerpress-tabs {
+	display: contents;
+}
+
+.tickerpress-tabs .components-tab-panel__tabs {
+	grid-area: tabs;
+	position: relative;
+	flex-wrap: wrap;
+
+	&::after {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		// stylelint-disable-next-line plugin-wpds/no-token-fallback-values
+		height: calc(var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)) * 1);
+		background: var(--tickerpress-border-muted);
+		content: "";
+		pointer-events: none;
+		z-index: 0;
+	}
+
+	.components-tab-panel__tabs-item {
+		position: relative;
+		z-index: 1;
+	}
+}
+
+.tickerpress-tabs .components-tab-panel__tab-content {
+	grid-area: content;
+	min-width: 0;
+}
+
+.tickerpress-display-status {
+	grid-area: status;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	padding-inline-start: var(--tickerpress-spacing-2);
+	border-bottom: 2px solid var(--tickerpress-border-muted);
+	color: var(--tickerpress-text-subtle);
+	font-size: 12px;
+	text-align: end;
+
+	.tickerpress-status-badge {
+		line-height: 1.4;
+		white-space: normal;
+	}
+
+	.tickerpress-status-badge__dot {
+		flex: 0 0 auto;
+	}
+}
+
+.tickerpress-dashboard__content {
+	padding-top: var(--tickerpress-spacing-6);
+}
+
+.tickerpress-loading {
+	display: flex;
+	align-items: center;
+	gap: var(--tickerpress-spacing-2);
+	padding: var(--tickerpress-spacing-6) 0;
+}
+
+.tickerpress-empty-state {
+	max-width: 620px;
+	border-radius: var(--tickerpress-radius-medium);
+	background: var(--tickerpress-background-subtle);
+}
+
+.tickerpress-empty-state {
+	text-align: center;
+
+	h3 {
+		font-size: 18px;
+		margin-top: 0;
+	}
+}
+
+.tickerpress-settings-cards {
+	display: grid;
+	gap: var(--tickerpress-spacing-4);
+}
+
+.tickerpress-settings-card {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--tickerpress-spacing-4);
+	min-width: 0;
+	padding: var(--tickerpress-spacing-5);
+	border: 1px solid var(--tickerpress-border-muted);
+	border-radius: var(--tickerpress-radius-medium);
+	background: var(--tickerpress-background-white);
+	box-shadow: none;
+
+	.components-button {
+		justify-self: start;
+	}
+}
+
+.tickerpress-settings-card__section-heading {
+
+	h2,
+	p {
+		margin-top: 0;
+	}
+
+	h2 {
+		margin-bottom: var(--tickerpress-spacing-1);
+	}
+
+	p {
+		margin-bottom: 0;
+		color: var(--wp-components-color-gray-700, #646970);
+	}
+}
+
+.tickerpress-comparison {
+	display: grid;
+	gap: var(--tickerpress-spacing-4);
+}
+
+.tickerpress-comparison__intro {
+
+	p {
+		margin: 0;
+	}
+}
+
+.tickerpress-comparison__actions {
+	display: flex;
+	justify-content: flex-end;
+}
+
+.tickerpress-comparison__table-wrap {
+	overflow-x: auto;
+	border: 1px solid var(--tickerpress-border-muted);
+	border-radius: var(--tickerpress-radius-medium);
+	background: var(--tickerpress-background-white);
+}
+
+.tickerpress-comparison__table {
+	width: 100%;
+	border-collapse: collapse;
+	text-align: left;
+
+	th,
+	td {
+		padding: var(--tickerpress-spacing-4);
+		border-bottom: 1px solid var(--tickerpress-border-muted);
+	}
+
+	.tickerpress-comparison__group-row th {
+		background: var(--tickerpress-background-muted);
+		font-weight: 600;
+	}
+
+	thead th {
+		background: var(--tickerpress-background-subtle);
+	}
+
+	tbody tr:last-child th,
+	tbody tr:last-child td {
+		border-bottom: 0;
+	}
+
+	tbody th {
+		font-weight: 400;
+	}
+
+	td {
+		width: 120px;
+		font-weight: 600;
+	}
+}
+
+.tickerpress-comparison__feature-name,
+.tickerpress-comparison__feature-description {
+	display: block;
+}
+
+.tickerpress-comparison__feature-name {
+	font-weight: 600;
+}
+
+.tickerpress-comparison__feature-description {
+	color: var(--wp-components-color-gray-700, #646970);
+}
+
+.tickerpress-modal-actions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--tickerpress-spacing-2);
+	margin-top: var(--tickerpress-spacing-6);
+}
+
+.tickerpress-import-file {
+	display: grid;
+	gap: var(--tickerpress-spacing-2);
+	margin-top: var(--tickerpress-spacing-4);
+
+	label {
+		font-weight: 600;
+	}
+}
+
+.tickerpress-table-wrap {
+	overflow-x: auto;
+	border: 1px solid var(--tickerpress-border-subtle);
+	border-radius: var(--tickerpress-radius-medium);
+	background: var(--tickerpress-background-white);
+	transition: opacity 120ms ease;
+
+	&.is-loading {
+		opacity: 0.55;
+		pointer-events: none;
+	}
+}
+
+.tickerpress-table {
+	width: 100%;
+	min-width: 880px;
+	border: 0;
+	border-collapse: collapse;
+	background: var(--tickerpress-background-white);
+
+	th,
+	td {
+		padding: var(--tickerpress-spacing-3) var(--tickerpress-spacing-4);
+		text-align: left;
+		vertical-align: middle;
+	}
+
+	th {
+		background: var(--tickerpress-background-subtle);
+		color: #50575e;
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		text-transform: uppercase;
+	}
+
+	td {
+		border-bottom: 1px solid var(--tickerpress-border-subtle);
+	}
+
+	tbody tr {
+		transition: background-color 120ms ease;
+
+		&:hover {
+			background: var(--tickerpress-background-subtle);
+		}
+
+		&:last-child td {
+			border-bottom: 0;
+		}
+	}
+}
+
+.tickerpress-table__title {
+	font-weight: 600;
+}
+
+.tickerpress-table__actions {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--tickerpress-spacing-2);
+	white-space: nowrap;
+}
+
+.tickerpress-table__action-link.components-button {
+	width: auto;
+	min-width: 0;
+	padding: 0;
+}
+
+.tickerpress-shortcode {
+	display: inline-flex;
+	padding: var(--tickerpress-spacing-1) var(--tickerpress-spacing-2);
+	border-radius: var(--tickerpress-radius-large);
+	background: var(--tickerpress-background-muted);
+	line-height: 1;
+}
+
+.tickerpress-status-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--tickerpress-spacing-1);
+	padding: var(--tickerpress-spacing-1) var(--tickerpress-spacing-2);
+	border-radius: var(--tickerpress-radius-large);
+	background: var(--tickerpress-status-inactive-background);
+	color: var(--tickerpress-status-inactive-foreground);
+	font-size: 12px;
+	line-height: 1;
+	white-space: nowrap;
+
+	&.is-active {
+		background: var(--tickerpress-status-active-background);
+		color: var(--tickerpress-status-active-foreground);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--wp-admin-theme-color);
+		outline-offset: 1px;
+	}
+}
+
+.tickerpress-status-badge__dot {
+	width: var(--tickerpress-spacing-2);
+	height: var(--tickerpress-spacing-2);
+	border-radius: 50%;
+	background: currentcolor;
+}
+
+.tickerpress-placement-control {
+	display: inline-flex;
+	align-items: baseline;
+	gap: var(--tickerpress-spacing-2);
+	white-space: nowrap;
+}
+
+.tickerpress-placement {
+	color: inherit;
+
+	&.is-manual {
+		color: var(--tickerpress-status-inactive-foreground);
+	}
+}
+
+// The icon is centred against the row rather than baseline-aligned, so its
+// 18px box cannot grow the line box, and its fixed size keeps the column
+// stable when a row has no Change link.
+.tickerpress-placement-control .tickerpress-help-tooltip {
+	align-self: center;
+	flex: 0 0 auto;
+	transform: none;
+}
+
+.tickerpress-shortcode-control {
+	display: flex;
+	align-items: center;
+	gap: 0;
+	width: max-content;
+	border-radius: var(--tickerpress-radius-large);
+	background: var(--tickerpress-background-muted);
+}
+
+.tickerpress-shortcode {
+	background: transparent;
+}
+
+.tickerpress-dashboard .tickerpress-copy-shortcode.components-button,
+.tickerpress-dashboard .tickerpress-copy-shortcode.components-button:focus-visible {
+	color: var(--tickerpress-text-subtle);
+	background: var(--tickerpress-background-muted);
+}
+
+.tickerpress-dashboard .tickerpress-copy-shortcode.components-button:hover {
+	color: var(--wp-admin-theme-color);
+	background: var(--tickerpress-background-muted);
+}
+
+.tickerpress-column-status {
+	width: 160px;
+}
+
+.tickerpress-column-placement {
+	width: 160px;
+}
+
+.tickerpress-column-shortcode {
+	width: 260px;
+}
+
+.tickerpress-column-actions {
+	width: 184px;
+}
+
+.tickerpress-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--tickerpress-spacing-3);
+	margin-top: var(--tickerpress-spacing-4);
+}
+
+@media screen and (max-width: 782px) {
+
+	.tickerpress-column-status,
+	.tickerpress-column-placement,
+	.tickerpress-column-shortcode,
+	.tickerpress-column-actions {
+		width: auto;
+	}
+}
+
+@media screen and (max-width: 640px) {
+
+	.tickerpress-dashboard__body {
+		grid-template-areas: "tabs" "status" "content";
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.tickerpress-display-status {
+		padding: var(--tickerpress-spacing-2) 0 0;
+		border-bottom: 0;
+	}
+}

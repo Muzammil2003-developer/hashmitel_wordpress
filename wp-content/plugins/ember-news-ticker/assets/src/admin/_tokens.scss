@@ -1,0 +1,33 @@
+:where(
+	.tickerpress-dashboard,
+	.tickerpress-review-notice,
+	.tickerpress-editor,
+	.tickerpress-add-content-modal,
+	body.post-type-tickerpress_ticker
+) {
+	--tickerpress-spacing-1: 4px;
+	--tickerpress-spacing-2: 8px;
+	--tickerpress-spacing-3: 12px;
+	--tickerpress-spacing-4: 16px;
+	--tickerpress-spacing-5: 20px;
+	--tickerpress-spacing-6: 24px;
+	--tickerpress-spacing-7: 28px;
+	--tickerpress-spacing-8: 32px;
+	--tickerpress-radius-small: 4px;
+	--tickerpress-radius-medium: 8px;
+	--tickerpress-radius-large: 12px;
+	--tickerpress-background-white: #fff;
+	--tickerpress-background-subtle: #fafafa;
+	--tickerpress-background-muted: #f0f0f1;
+	--tickerpress-background-pro: #e85c22;
+	--tickerpress-border-subtle: #d0d5dd;
+	--tickerpress-border-muted: #e6e6e6;
+	--tickerpress-border-pro: #e85c22;
+	--tickerpress-shadow-control: 0 1px 2px rgb(16 24 40 / 5%);
+	--tickerpress-text-subtle: #8c8f94;
+	--tickerpress-text-pro: #fff;
+	--tickerpress-status-active-background: #edfaef;
+	--tickerpress-status-active-foreground: #00450c;
+	--tickerpress-status-inactive-background: #fcf0f1;
+	--tickerpress-status-inactive-foreground: #8a2424;
+}

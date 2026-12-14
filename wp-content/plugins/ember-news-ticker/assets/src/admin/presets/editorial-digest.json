@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "editorial-digest",
+  "name": "Editorial digest",
+  "description": "A refined strip for your latest stories.",
+  "content": [
+    {
+      "type": "wordpress-posts",
+      "enabled": true,
+      "text": "Recent stories from your site.",
+      "mode": "automatic",
+      "count": 4,
+      "order": "newest",
+      "offset": 0,
+      "postType": "post",
+      "image": false,
+      "date": true,
+      "category": false
+    }
+  ],
+  "settings": {
+    "content": {
+      "showLabel": true,
+      "label": "Journal",
+      "labelIcon": "none",
+      "labelShape": "none",
+      "newTab": false,
+      "liveRefresh": false,
+      "refreshInterval": 300,
+      "separator": "line"
+    },
+    "design": {
+      "backgroundColor": "#f8f7f4",
+      "textColor": "#292524",
+      "linkColor": "#292524",
+      "linkHoverColor": "#92400e",
+      "separatorColor": "#a8a29e",
+      "labelBackgroundColor": "#44403c",
+      "labelTextColor": "#ffffff",
+      "navigationEnabled": true,
+      "navigationStyle": "normal",
+      "navigationBackgroundColor": "#ffffff",
+      "navigationColor": "#44403c",
+      "fontSize": "medium",
+      "labelFontSize": "small",
+      "headingFontSize": "large",
+      "minHeight": 56,
+      "borderRadius": 0,
+      "itemGap": "large"
+    },
+    "animation": {
+      "animation": "slide",
+      "direction": "left",
+      "scrollSpeed": 60,
+      "timePerItem": 6,
+      "transitionDuration": 600,
+      "pauseOnHover": true
+    }
+  }
+}

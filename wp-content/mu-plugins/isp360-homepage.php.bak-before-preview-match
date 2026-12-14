@@ -1,0 +1,96 @@
+<?php
+/**
+ * Plugin Name: ISP360 Homepage Assets
+ * Description: Enqueues homepage CSS/JS on the front page only (extracted from homepage-content.html; WordPress strips <style>/<script> from post content).
+ */
+add_action('wp_enqueue_scripts', function () {
+    if (!is_front_page()) {
+        return;
+    }
+    wp_register_style('isp360-homepage', false, [], '1.0.1');
+    wp_enqueue_style('isp360-homepage');
+    wp_add_inline_style('isp360-homepage', <<<'CSS'
+.isp360{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;color:#0b1f3a;width:100vw;margin-left:calc(50% - 50vw);background:#fff}
+.isp360 *{box-sizing:border-box}
+.isp360 h2{font-size:clamp(28px,4vw,42px);margin:0 0 10px;color:#06264d;text-align:center}
+.isp360 .sub{text-align:center;color:#5b6b82;max-width:720px;margin:0 auto 36px;font-size:17px}
+.isp360 section{padding:70px 5%}
+.isp360 .wrap{max-width:1200px;margin:0 auto}
+.isp360 .btn{display:inline-block;background:#1478e6;color:#fff!important;padding:14px 30px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 8px 20px rgba(20,120,230,.35)}
+.isp360 .btn.ghost{background:#fff;color:#0b5cad!important;box-shadow:none;border:2px solid #cfe4fb}
+/* carousel */
+.isp-carousel{position:relative;overflow:hidden}
+.isp-track{display:flex;transition:transform .6s ease}
+.isp-slide{min-width:100%;padding:90px 5% 100px;color:#fff;position:relative}
+.isp-slide.s1{background:linear-gradient(120deg,#041a38,#0b4f9e 60%,#1293d8)}
+.isp-slide.s2{background:linear-gradient(120deg,#063b2e,#0a7a5c 60%,#14b886)}
+.isp-slide.s3{background:linear-gradient(120deg,#2b1055,#5b2ea6 60%,#1478e6)}
+.isp-slide .inner{max-width:1200px;margin:0 auto}
+.isp-slide .eyebrow{letter-spacing:3px;font-weight:700;font-size:13px;opacity:.85;text-transform:uppercase}
+.isp-slide h1{font-size:clamp(34px,5.5vw,62px);line-height:1.08;margin:14px 0;max-width:760px;color:#fff}
+.isp-slide p{font-size:clamp(16px,2vw,20px);max-width:640px;opacity:.94}
+.isp-slide .price-chip{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);padding:8px 18px;border-radius:999px;font-weight:700;margin:10px 0 22px}
+.isp-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:48px;height:48px;border-radius:50%;border:none;background:rgba(255,255,255,.92);color:#0b4f9e;font-size:22px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.isp-arrow.prev{left:18px}.isp-arrow.next{right:18px}
+.isp-dots{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:5}
+.isp-dot{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:transparent;cursor:pointer;padding:0}
+.isp-dot.active{background:#fff;width:30px;border-radius:999px}
+/* cards */
+.isp-grid{display:grid;gap:24px}
+.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.isp-card{background:#fff;border:1px solid #e3ecf7;border-radius:20px;padding:32px 26px;box-shadow:0 10px 30px rgba(6,38,77,.07);text-align:center}
+.isp-card .icon{width:70px;height:70px;margin:0 auto 16px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:32px}
+.isp-card h3{margin:0 0 8px;font-size:21px;color:#06264d}
+.isp-card p{color:#5b6b82;margin:0}
+.pkg{position:relative;padding-top:40px}
+.pkg.popular{border:3px solid #1478e6;transform:translateY(-10px)}
+.pkg .badge{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:#0a9d62;color:#fff;padding:6px 20px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap}
+.pkg .speed{font-size:40px;font-weight:900;color:#0b4f9e}
+.pkg .price{font-size:30px;font-weight:900;margin:8px 0}
+.pkg ul{list-style:none;padding:0;margin:18px 0 26px;color:#43536b;line-height:2}
+.light{background:#eef4fb}
+.coverage{background:linear-gradient(100deg,#041a38 30%,#0b4f9e);color:#fff;border-radius:0}
+.coverage h2{color:#fff;text-align:left}.coverage .sub{text-align:left;margin-left:0;color:#cfe4fb}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.chip{background:#fff;color:#06264d;padding:10px 22px;border-radius:999px;font-weight:700}
+.step-num{width:54px;height:54px;border-radius:50%;background:#1478e6;color:#fff;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.stars{color:#f5a623;font-size:20px;letter-spacing:3px}
+.avatar{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#1478e6,#14b886);color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+details{background:#fff;border:1px solid #e3ecf7;border-radius:14px;padding:18px 22px;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer;color:#06264d;font-size:17px}
+details p{color:#5b6b82}
+.cta{background:linear-gradient(120deg,#041a38,#1478e6);color:#fff;text-align:center}
+.cta h2{color:#fff}.cta p{color:#cfe4fb}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}.pkg.popular{transform:none}}
+@media(max-width:600px){.g3,.g4,.g2{grid-template-columns:1fr}.isp-slide{padding:60px 8% 90px}.isp-arrow{width:40px;height:40px}.isp-arrow.prev{left:8px}.isp-arrow.next{right:8px}.isp360 section{padding:50px 5%}}
+
+/* ISP360 front-page layout overrides (Astra container/title) */
+body.home .entry-header{display:none!important}
+body.home #content .ast-container{max-width:100%!important;width:100%;padding-left:0!important;padding-right:0!important}
+body.home #primary{margin:0!important;padding:0!important;width:100%}
+body.home .ast-article-single,body.home article.page{padding:0!important;margin:0!important;background:transparent;box-shadow:none}
+body.home .entry-content{margin:0!important;padding:0!important}
+body.home .isp360{width:100%;margin-left:0;overflow-x:hidden}
+
+CSS);
+    wp_register_script('isp360-homepage', false, [], '1.0.1', true);
+    wp_enqueue_script('isp360-homepage');
+    wp_add_inline_script('isp360-homepage', <<<'JS'
+(function(){
+  var track=document.getElementById('ispTrack'),slides=track.children.length,idx=0,timer;
+  var dotsBox=document.getElementById('ispDots');
+  for(var i=0;i<slides;i++){var d=document.createElement('button');d.className='isp-dot';d.setAttribute('aria-label','Go to slide '+(i+1));(function(n){d.onclick=function(){go(n);restart();};})(i);dotsBox.appendChild(d);}
+  var dots=dotsBox.children;
+  function go(n){idx=(n+slides)%slides;track.style.transform='translateX(-'+(idx*100)+'%)';for(var j=0;j<slides;j++)dots[j].className='isp-dot'+(j===idx?' active':'');}
+  function restart(){clearInterval(timer);timer=setInterval(function(){go(idx+1);},5000);}
+  document.getElementById('ispPrev').onclick=function(){go(idx-1);restart();};
+  document.getElementById('ispNext').onclick=function(){go(idx+1);restart();};
+  var startX=null;
+  track.addEventListener('touchstart',function(e){startX=e.touches[0].clientX;},{passive:true});
+  track.addEventListener('touchend',function(e){if(startX===null)return;var dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>40)go(idx+(dx<0?1:-1));startX=null;restart();},{passive:true});
+  track.addEventListener('mouseenter',function(){clearInterval(timer);});
+  track.addEventListener('mouseleave',restart);
+  go(0);restart();
+})();
+JS);
+}, 20);

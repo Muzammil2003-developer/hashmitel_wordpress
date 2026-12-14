@@ -1,0 +1,592 @@
+.tickerpress {
+	--tickerpress-preview-navigation-space: var(--tickerpress-navigation-space, 0px);
+	--tickerpress-button-background: var(--tickerpress-label-background, #245bff);
+	--tickerpress-button-color: var(--tickerpress-label-color, #fff);
+	--tickerpress-button-hover-background: var(--tickerpress-button-background);
+	--tickerpress-button-hover-color: var(--tickerpress-button-color);
+	--tickerpress-edge-fade-width: 32px;
+	position: relative;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: var(--tickerpress-min-height, 48px);
+	border-radius: var(--tickerpress-border-radius, 0);
+	background: var(--tickerpress-background, #0c1a46);
+	background-image: var(--tickerpress-bar-background-image, none);
+	color: var(--tickerpress-color, #fff);
+	font-size: 14px;
+	line-height: 1.4;
+	overflow: hidden;
+
+	* {
+		box-sizing: border-box;
+	}
+}
+
+.tickerpress__inner {
+	display: flex;
+	align-items: stretch;
+	min-height: inherit;
+}
+
+.tickerpress--direction-right .tickerpress__inner {
+	flex-direction: row-reverse;
+}
+
+.tickerpress__label-wrap {
+	position: relative;
+	display: flex;
+	flex: 0 0 auto;
+	align-items: stretch;
+	z-index: 1;
+}
+
+.tickerpress__label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0 16px;
+	background: var(--tickerpress-label-background, #245bff);
+	background-image: var(--tickerpress-label-background-image, none);
+	color: var(--tickerpress-label-color, #fff);
+	font-size: var(--tickerpress-label-font-size, 16px);
+	font-weight: 600;
+	text-transform: var(--tickerpress-label-text-transform, none);
+	white-space: nowrap;
+}
+
+.tickerpress-label-icon {
+	flex: 0 0 auto;
+	width: 20px;
+	height: 20px;
+}
+
+.tickerpress__label-icon {
+	flex: 0 0 auto;
+}
+
+.tickerpress__label--none {
+	border-radius: 0;
+}
+
+.tickerpress__label--pill {
+	margin: 8px;
+	border-radius: 999px;
+}
+
+.tickerpress__label--slant-down {
+	clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 100%, 0 100%);
+	padding-inline-end: 24px;
+}
+
+.tickerpress__label--slant-up {
+	clip-path: polygon(0 0, 100% 0, calc(100% - 24px) 100%, 0 100%);
+	padding-inline-end: 24px;
+}
+
+.tickerpress__label--chevron {
+	clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 0 100%);
+	padding-inline-end: 32px;
+}
+
+.tickerpress__label--arrow {
+	position: relative;
+	margin-inline-end: 12px;
+
+	&::after {
+		position: absolute;
+		inset-inline-start: 100%;
+		top: 50%;
+		width: 12px;
+		height: 20px;
+		background: var(--tickerpress-label-background, #245bff);
+		clip-path: polygon(0 0, 0 100%, 100% 50%);
+		content: "";
+		transform: translateY(-50%);
+	}
+}
+
+.tickerpress__label-fade {
+	position: absolute;
+	top: 0;
+	left: 100%;
+	width: var(--tickerpress-edge-fade-width);
+	height: 100%;
+	background: linear-gradient(90deg, var(--tickerpress-background, #0c1a46), transparent);
+	pointer-events: none;
+}
+
+.tickerpress--direction-right .tickerpress__label-fade {
+	left: auto;
+	right: 100%;
+	background: linear-gradient(270deg, var(--tickerpress-background, #0c1a46), transparent);
+}
+
+.tickerpress--direction-right .tickerpress__label--chevron {
+	clip-path: polygon(24px 0, 100% 0, 100% 100%, 24px 100%, 0 50%);
+	padding-inline: 32px 16px;
+}
+
+.tickerpress--direction-right .tickerpress__label--slant-down {
+	clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.tickerpress--direction-right .tickerpress__label--slant-up {
+	clip-path: polygon(0 0, 100% 0, 100% 100%, 24px 100%);
+}
+
+.tickerpress--direction-right .tickerpress__label--arrow::after {
+	clip-path: polygon(100% 0, 100% 100%, 0 50%);
+}
+
+.tickerpress--label-background-image .tickerpress__label--arrow {
+	margin-inline-end: 0;
+	padding-inline-end: 28px;
+	clip-path: polygon(0 0, calc(100% - 12px) 0, calc(100% - 12px) calc(50% - 10px), 100% 50%, calc(100% - 12px) calc(50% + 10px), calc(100% - 12px) 100%, 0 100%);
+
+	&::after {
+		display: none;
+	}
+}
+
+.tickerpress--label-background-image.tickerpress--direction-right .tickerpress__label--arrow {
+	padding-inline: 28px 16px;
+	clip-path: polygon(12px 0, 100% 0, 100% 100%, 12px 100%, 12px calc(50% + 10px), 0 50%, 12px calc(50% - 10px));
+}
+
+.tickerpress--bar-background-image .tickerpress__label-fade {
+	display: none;
+}
+
+.tickerpress--bar-background-image .tickerpress__label-wrap + .tickerpress__viewport {
+	--tickerpress-viewport-fade-left: var(--tickerpress-viewport-edge-fade);
+	mask-image: var(--tickerpress-viewport-edge-mask);
+}
+
+.tickerpress--bar-background-image.tickerpress--direction-right .tickerpress__label-wrap + .tickerpress__viewport {
+	--tickerpress-viewport-fade-left: 0px;
+	--tickerpress-viewport-fade-right: var(--tickerpress-viewport-edge-fade);
+}
+
+.tickerpress__viewport {
+	--tickerpress-viewport-edge-fade: min(var(--tickerpress-edge-fade-width), 50%);
+	--tickerpress-viewport-fade-left: 0px;
+	--tickerpress-viewport-fade-right: 0px;
+	--tickerpress-viewport-edge-mask: linear-gradient(90deg, transparent, #000 var(--tickerpress-viewport-fade-left), #000 calc(100% - var(--tickerpress-viewport-fade-right)), transparent);
+	position: relative;
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: inherit;
+	font-size: var(--tickerpress-font-size, 16px);
+	text-transform: var(--tickerpress-text-transform, none);
+	overflow: hidden;
+}
+
+.tickerpress__track,
+.tickerpress__sequence {
+	display: flex;
+	align-items: center;
+	width: max-content;
+	min-height: inherit;
+}
+
+.tickerpress__track {
+	animation: tickerpress-scroll var(--tickerpress-duration, 30s) linear infinite;
+}
+
+.tickerpress[data-item-count="1"] .tickerpress__track {
+	width: 100%;
+	animation: none;
+}
+
+.tickerpress[data-item-count="1"] .tickerpress__sequence {
+	width: 100%;
+	justify-content: center;
+}
+
+.tickerpress--direction-right .tickerpress__track {
+	animation-direction: reverse;
+}
+
+.tickerpress[data-pause-on-hover="true"]:hover .tickerpress__track,
+.tickerpress:focus-within .tickerpress__track {
+	animation-play-state: paused;
+}
+
+.tickerpress__sequence {
+	flex: 0 0 auto;
+	gap: var(--tickerpress-item-gap, 32px);
+	padding-inline-end: var(--tickerpress-item-gap, 32px);
+}
+
+.tickerpress__item {
+	color: var(--tickerpress-color, inherit);
+	flex: 0 0 auto;
+	max-width: 100%;
+	white-space: nowrap;
+}
+
+.tickerpress .tickerpress__link,
+.tickerpress .tickerpress__item a {
+	color: var(--tickerpress-link-color, currentColor);
+	text-decoration: none;
+
+	&:hover,
+	&:focus-visible {
+		color: var(--tickerpress-link-hover-color, currentColor);
+		text-decoration: none;
+	}
+}
+
+.tickerpress__separator {
+	margin-inline-start: var(--tickerpress-item-gap, 32px);
+	color: var(--tickerpress-separator-color, currentColor);
+}
+
+.tickerpress__heading {
+	color: inherit;
+	display: inline;
+	margin: 0;
+	font-size: var(--tickerpress-heading-font-size, 18px);
+}
+
+.tickerpress__image {
+	width: auto;
+	max-width: 72px;
+	max-height: 48px;
+	margin-inline-end: 8px;
+	vertical-align: middle;
+	object-fit: contain;
+}
+
+.tickerpress__details {
+	display: inline-flex;
+	gap: 8px;
+	margin-inline-start: 8px;
+	font-size: 0.875em;
+	opacity: 0.85;
+}
+
+.tickerpress__viewport--slider {
+	margin-inline-end: var(--tickerpress-navigation-space, 0px);
+	z-index: 1;
+}
+
+.tickerpress--direction-right .tickerpress__viewport--slider {
+	direction: rtl;
+}
+
+.tickerpress__slides {
+	position: relative;
+	display: flex;
+	width: 100%;
+	height: 100%;
+	z-index: 1;
+	box-sizing: content-box;
+	transition-property: transform;
+	transition-timing-function: var(--swiper-wrapper-transition-timing-function, initial);
+}
+
+.tickerpress__slide {
+	position: relative;
+	display: block;
+	flex-shrink: 0;
+	width: 100%;
+	height: 100%;
+	transition-property: transform;
+}
+
+.tickerpress__slides.is-fade {
+	transform: none !important;
+}
+
+.tickerpress__slides.is-fade .tickerpress__slide {
+	pointer-events: none;
+	transition-property: opacity;
+}
+
+.tickerpress__slides.is-fade .tickerpress__slide.swiper-slide-active {
+	pointer-events: auto;
+}
+
+.tickerpress[data-item-count="1"] .tickerpress__slides.is-fade .tickerpress__slide {
+	pointer-events: auto;
+}
+
+.tickerpress__slide {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	min-height: inherit;
+	padding-inline: var(--tickerpress-item-gap, 32px);
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.tickerpress__navigation {
+	position: absolute;
+	top: 50%;
+	right: 8px;
+	display: flex;
+	gap: 8px;
+	transform: translateY(-50%);
+	z-index: 2;
+}
+
+.tickerpress__navigation-button {
+	display: grid;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	place-items: center;
+	border: 0;
+	background: var(--tickerpress-navigation-background, #fff);
+	color: var(--tickerpress-navigation-color, #245bff);
+	cursor: pointer;
+	font-size: 24px;
+	line-height: 1;
+}
+
+.tickerpress--direction-right .tickerpress__navigation {
+	right: auto;
+	left: 8px;
+}
+
+.tickerpress:has(> .tickerpress__close) {
+	display: flex;
+
+	> .tickerpress__inner,
+	> .tickerpress__layout {
+		position: relative;
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+}
+
+.tickerpress .tickerpress__close {
+	display: grid;
+	flex: 0 0 32px;
+	align-self: center;
+	width: 32px;
+	height: 32px;
+	margin-inline: 8px;
+	padding: 0;
+	place-items: center;
+	border: 0;
+	border-radius: 4px;
+	background: transparent;
+	color: var(--tickerpress-color, #fff);
+	cursor: pointer;
+	font: inherit;
+	font-size: 24px;
+	line-height: 1;
+
+	&:enabled:hover {
+		background: color-mix(in srgb, currentcolor 16%, transparent);
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentcolor;
+		outline-offset: -2px;
+	}
+
+	&:disabled {
+		cursor: default;
+		opacity: 1;
+	}
+}
+
+.tickerpress-automatic.is-fixed {
+	position: fixed;
+	right: 0;
+	left: 0;
+	z-index: 99998;
+}
+
+.tickerpress-automatic--top.is-fixed {
+	top: 0;
+}
+
+.admin-bar .tickerpress-automatic--top.is-fixed {
+	top: 32px;
+}
+
+.tickerpress-automatic--bottom.is-fixed {
+	bottom: 0;
+}
+
+.tickerpress-automatic.is-flow {
+	position: relative;
+	z-index: 1;
+}
+
+.tickerpress-automatic.has-reserved-space {
+	min-height: var(--tickerpress-min-height, 48px);
+}
+
+.tickerpress__navigation.is-circle .tickerpress__navigation-button {
+	border-radius: 50%;
+}
+
+.tickerpress__navigation.is-square .tickerpress__navigation-button {
+	border-radius: 2px;
+}
+
+@keyframes tickerpress-scroll {
+
+	to {
+		transform: translateX(calc(-1 * var(--tickerpress-distance, 50%)));
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.tickerpress__track {
+		animation: none;
+	}
+}
+
+@media screen and (max-width: 782px) {
+
+	.admin-bar .tickerpress-automatic--top.is-fixed {
+		top: 46px;
+	}
+}
+
+.tickerpress__layout {
+	display: flex;
+	flex-wrap: wrap;
+	min-height: inherit;
+}
+
+.tickerpress__layout:dir(rtl) {
+	flex-direction: row-reverse;
+}
+
+.tickerpress__layout > .tickerpress__inner {
+	position: relative;
+	flex: 1 1 160px;
+	min-width: 0;
+}
+
+.tickerpress__layout:has(> .tickerpress__extras) > .tickerpress__inner > .tickerpress__viewport {
+	--tickerpress-viewport-fade-right: var(--tickerpress-viewport-edge-fade);
+	mask-image: var(--tickerpress-viewport-edge-mask);
+}
+
+/* The label already fades the right edge when it sits beside Extras. */
+.tickerpress--direction-right:not(.tickerpress--bar-background-image) .tickerpress__inner:not(:dir(rtl)) > .tickerpress__label-wrap + .tickerpress__viewport {
+	--tickerpress-viewport-fade-right: 0px;
+}
+
+.tickerpress[data-item-count="0"] .tickerpress__inner:empty {
+	display: none;
+}
+
+@media screen and (max-width: 600px) {
+
+	.tickerpress__label-wrap--hide-on-mobile,
+	.tickerpress[data-item-count="0"] > .tickerpress__layout > .tickerpress__inner:has(> .tickerpress__label-wrap--hide-on-mobile) {
+		display: none;
+	}
+
+	.tickerpress--bar-background-image .tickerpress__label-wrap.tickerpress__label-wrap--hide-on-mobile + .tickerpress__viewport {
+		--tickerpress-viewport-fade-left: 0px;
+		--tickerpress-viewport-fade-right: 0px;
+		mask-image: none;
+	}
+
+	/* Keep the content fade beside Extras after removing the label fade. */
+	.tickerpress .tickerpress__layout:has(> .tickerpress__extras) > .tickerpress__inner > .tickerpress__label-wrap--hide-on-mobile + .tickerpress__viewport {
+		--tickerpress-viewport-fade-right: var(--tickerpress-viewport-edge-fade);
+		mask-image: var(--tickerpress-viewport-edge-mask);
+	}
+}
+
+.tickerpress__extras {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: right;
+	gap: 8px;
+	max-width: 100%;
+	margin-left: auto;
+	padding: 8px 12px;
+}
+
+.tickerpress .tickerpress__extra-action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 32px;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	padding: 4px 12px;
+	background: var(--tickerpress-button-background);
+	color: var(--tickerpress-button-color);
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.3;
+	text-align: center;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+	cursor: pointer;
+}
+
+.tickerpress .tickerpress__extra-action:hover {
+	background: var(--tickerpress-button-hover-background);
+	color: var(--tickerpress-button-hover-color);
+	text-decoration: none;
+}
+
+.tickerpress span.tickerpress__extra-action {
+	cursor: default;
+}
+
+.tickerpress__extra-action:focus-visible,
+.tickerpress__signup .tickerpress__signup-email:focus-visible {
+	outline: 2px solid var(--tickerpress-color, #fff);
+	outline-offset: 2px;
+}
+
+.tickerpress__signup {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	max-width: 100%;
+	margin: 0;
+}
+
+.tickerpress__signup .tickerpress__signup-email {
+	flex: 1 1 120px;
+	width: 160px;
+	min-width: 0;
+	min-height: 32px;
+	margin: 0;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	padding: 4px 8px;
+	background: #fff;
+	color: #1d2327;
+	font: inherit;
+	line-height: 1.3;
+}
+
+.tickerpress__signup .tickerpress__signup-trap {
+	position: absolute;
+	left: -10000px;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.tickerpress__signup-status {
+	flex-basis: 100%;
+	font-size: 0.875em;
+}
+
+.tickerpress__signup-status:empty {
+	position: absolute;
+}

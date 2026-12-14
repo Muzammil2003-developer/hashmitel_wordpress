@@ -1,0 +1,24 @@
+# Local WordPress configuration and backups
+wp-config.php
+wp-config.php.*
+
+# Database exports may contain credentials or user data
+*.sql
+
+# Runtime-generated content
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/backup*/
+wp-content/ai1wm-backups/
+
+# Local/server environment files
+.env
+.env.*
+!.env.example
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

@@ -1,0 +1,33 @@
+// Shared info-icon tooltip styling. Used by the ticker editor controls and by
+// the Placement column in the dashboard ticker list.
+.tickerpress-help-tooltip {
+	display: inline-flex;
+	vertical-align: middle;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: var(--wp-components-color-foreground, #1e1e1e);
+	transform: translateY(-2px);
+	cursor: pointer;
+
+	&:hover {
+		background: transparent;
+		color: var(--wp-components-color-foreground, #1e1e1e);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--wp-admin-theme-color);
+		outline-offset: 2px;
+	}
+}
+
+.components-tooltip.tickerpress-help-tooltip__popover {
+	max-width: 280px;
+	white-space: normal;
+}
